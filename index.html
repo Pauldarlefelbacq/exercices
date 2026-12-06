@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>simple-starter</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fragment+Mono:ital@0;1&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Stack+Sans+Text:wght@200..700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/src/style.css">
+  </head>
+  <body>
+    <main class="py-100">
+      <div class="-container">
+        
+        <!-- Exercice 1 -->
+        <button class="button relative w-max flex items-center gap-10 font-sans py-[0.3rem] cursor-pointer my-[30vh]">
+          <span class="text-18 font-bold">En savoir plus</span>
+          <div class="w-16 overflow-hidden">
+            <div class="arrow w-[3.6rem] flex gap-[0.2rem] whitespace-nowrap">
+              <svg class="w-16 min-w-16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M1 8H15M15 8L8 1M15 8L8 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <svg class="w-16 min-w-16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M1 8H15M15 8L8 1M15 8L8 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </div>
+        </button>
+
+        <hr>
+
+        <!-- Exercice 2 Tween -->
+         <div class="my-[30vh] space-y-[5rem]">
+            <div class="box bg-black w-[30rem] h-[30rem]"></div>
+         </div>
+
+        <hr>
+
+        <!-- Exercice 3 Timeline -->
+
+        <div class="my-[30vh] space-y-[5rem]">
+          <button class="timeline__button cursor-pointer">Start</button>
+          <div class="timeline__box bg-black w-[30rem] h-[30rem]"></div>
+        </div>
+
+      </div>
+
+      <hr>
+
+      <!-- Exercice 4 ScrollTrigger -->
+
+      <section class="cover mt-[20rem] h-screen mb-[100vh]">
+        <div class="cover__image">
+          <img src="/src/assets/img3.png" class="size-full object-cover" alt="Cover" />
+        </div>
+      </section>
+
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
