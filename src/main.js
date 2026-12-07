@@ -1,5 +1,8 @@
 import Lenis from 'lenis'
 import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+
+import Sketch from './scripts/sketch.js'
 
 const lenis = new Lenis({
   autoRaf: true,
@@ -75,6 +78,9 @@ ScrollTrigger.create({
   start: 'top top',
   pin: true,
   scrub: true,
-  markers: true,
+  // markers: true,
   animation: tl,
 })
+
+// Exercice 6 ThreeJS Cube
+new Sketch()
