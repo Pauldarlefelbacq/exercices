@@ -1,4 +1,5 @@
 import Lenis from 'lenis'
+import gsap from 'gsap'
 
 const lenis = new Lenis({
   autoRaf: true,
