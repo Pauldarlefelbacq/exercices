@@ -12,21 +12,6 @@
     transform: translateX(-50%);
     transition: transform 0.3s ease-in-out;
   }
-
-  &:hover {
-    &:before {
-      transform: scaleX(1);
-      transform-origin: left;
-    }
-
-    span {
-      transform: translateX(0);
-    }
-
-    .arrow {
-      transform: translateX(0);
-    }
-  }
 }
 
 .button::after {
