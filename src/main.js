@@ -1,17 +1,14 @@
 import Lenis from 'lenis'
-<<<<<<< Updated upstream
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { Flip } from 'gsap/Flip'
 import lottie from 'lottie-web'
 
 import Sketch from './scripts/sketch.js'
 import circle from './assets/lottie/circle.json'
-=======
-import { gsap } from "gsap"
-import { ScrollTrigger } from "gsap/ScrollTrigger"
-import { Flip } from 'gsap/Flip'
+import animation from './assets/lottie/anim.json'
+
 gsap.registerPlugin(ScrollTrigger, Flip)
->>>>>>> Stashed changes
 
 const lenis = new Lenis({
   autoRaf: true,
@@ -80,7 +77,7 @@ const cards = document.querySelectorAll('.card')
 const state = Flip.getState(cards);
 swap(cards)
 Flip.from(state, {
-  duration: 1,
+  // duration: 1,
   ease: 'power2.inOut',
   scrollTrigger: {
     trigger: '.cards',
@@ -88,6 +85,7 @@ Flip.from(state, {
     end: 'bottom 0%',
     pin: true,
     scrub: true,
+    markers: true
   }
 })
 
@@ -95,3 +93,28 @@ function swap([a, b]) {
   // a.parentNode.children[0] === a ? a.parentNode.appendChild(a) : a.parentNode.appendChild(b);
   a.style.order = a.style.order === '1' ? 0 : 1;
 }
+
+const anim = lottie.loadAnimation({
+  container: document.querySelector('.lottie'),
+  renderer: 'svg',
+  loop: false,
+  autoplay: false,
+  animationData: animation,
+})
+
+ScrollTrigger.create({
+  trigger: '.lottie',
+  start: 'center center',
+  end: 'bottom+=200%',
+  pin: true,
+  scrub: true,
+  markers: true,
+  onUpdate: (self) => {
+    anim.goToAndStop(
+      self.progress * (anim.totalFrames -1),
+      true 
+    )
+  }
+})
+
+const cube = new Sketch()

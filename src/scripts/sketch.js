@@ -3,6 +3,7 @@ import * as THREE from 'three'
 import gsap from 'gsap'
 
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -26,17 +27,30 @@ export default class Sketch {
 
     this.addLights()
     this.addCube()
+    this.addSphere()
+    // this.addControls()
 
     this.resize()
     this.render()
 
     window.addEventListener('resize', () => this.resize())
 
-    this.addControls()
   }
 
   setupTween() {
-
+    gsap.to(this.cube.rotation, {
+      x: 0.5,
+      y: 0.25,
+      scrollTrigger: {
+        trigger: '.cube',
+        start: 'center center',
+        end: 'bottom 90%',
+        pin: true,
+        scrub: true,
+        markers: true
+      }
+    })
+    
   }
 
   addCamera() {
@@ -45,18 +59,34 @@ export default class Sketch {
   }
 
   addLights() {
-    this.light = new THREE.AmbientLight(0xffffff, 2)
+    this.light = new THREE.DirectionalLight(0xffffff, 1)
+    this.light.position.set(0, 10, 0)
+    this.light.target.position.set(5, 5, 0)
     this.scene.add(this.light)
+    this.scene.add(this.light.target)
   }
 
   addCube() {
-    // À compléter
+    const geometry = new THREE.BoxGeometry(1, 1, 1, 1);
+    const material = new THREE.MeshStandardMaterial( { color: 0xF54927 } );
+    this.cube = new THREE.Mesh( geometry, material );
+    this.scene.add( this.cube );
+
+    this.setupTween()
+  }
+
+  addSphere(){
+    const geometry = new THREE.SphereGeometry(15, 32, 16);
+    const material = new THREE.MeshBasicMaterial( { color: 0xF54927 } );
+    const sphere = new THREE.Mesh( geometry, material );
+    this.scene.add( sphere )
 
     this.setupTween()
   }
 
   addControls() {
-    // À compléter
+    this.controls = new OrbitControls( this.camera, this.renderer.domElement );
+    this.controls.update();
   }
 
   resize() {
@@ -68,6 +98,7 @@ export default class Sketch {
   }
 
   render() {
+    // this.controls.update()
     this.renderer.render(this.scene, this.camera)
     requestAnimationFrame(() => this.render())
   }
