@@ -1,7 +1,10 @@
 import Lenis from 'lenis'
-import { gsap } from "gsap"
-import { ScrollTrigger } from "gsap/ScrollTrigger"
-gsap.registerPlugin(ScrollTrigger)
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import lottie from 'lottie-web'
+
+import Sketch from './scripts/sketch.js'
+import circle from './assets/lottie/circle.json'
 
 const lenis = new Lenis({
   autoRaf: true,
